@@ -3,182 +3,740 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phòng Thí Nghiệm Hàm Điều Kiện Bảng Tính - Tin học 9</title>
+  <title>Phòng Thí Nghiệm Bảng Tính Nâng Cao - Tin học 9</title>
   <style>
     :root {
       --primary: #15803d;
-      --primary-dark: #166534;
+      --primary-dark: #14532d;
       --primary-light: #dcfce7;
-      --accent: #0284c7;
+      --secondary: #0369a1;
+      --accent: #d97706;
+      --danger: #dc2626;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
+      --muted: #475569;
       --border: #cbd5e1;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 36px; }
-    header { background: linear-gradient(135deg, #14532d 0%, #15803d 65%, #0d9488 100%); color: #fff; padding: 18px 16px; text-align: center; }
-    header .badge { display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; }
-    header h1 { font-size: 1.52rem; }
-    .container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
-    .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; margin-bottom: 20px; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-    .card { background: var(--card); border-radius: 14px; padding: 20px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
-    .card h2 { font-size: 1.12rem; color: var(--primary-dark); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
-    .fx-bar { display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1.5px solid #94a3b8; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-family: Consolas, monospace; font-size: 0.96rem; }
-    .fx-tag { font-weight: 700; color: var(--primary); border-right: 1px solid #cbd5e1; padding-right: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: center; transition: background 0.2s; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 40px; }
+
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 55%, #0f766e 100%);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    header h1 { font-size: 1.6rem; margin-bottom: 4px; }
+    header p { font-size: 0.94rem; opacity: 0.92; }
+
+    .container { max-width: 1160px; margin: 20px auto; padding: 0 16px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn:hover { background: #f8fafc; color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(21,128,61,0.3); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .lab-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+    @media (max-width: 920px) { .lab-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    .card h2 {
+      font-size: 1.14rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    /* Excel Formula Bar */
+    .excel-toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+    }
+    .cell-ref-box {
+      background: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-family: Consolas, monospace;
+      color: #1e293b;
+      min-width: 56px;
+      text-align: center;
+    }
+    .fx-symbol {
+      font-weight: 800;
+      font-style: italic;
+      color: var(--primary);
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      padding: 0 4px;
+    }
+    .fx-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: Consolas, monospace;
+      font-size: 0.96rem;
+      color: #0f172a;
+      outline: none;
+    }
+
+    /* Spreadsheet Table */
+    .sheet-wrap { overflow-x: auto; border: 1px solid #94a3b8; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: center; transition: 0.15s; }
     th { background: #e2e8f0; color: #1e293b; font-weight: 700; }
-    .col-header { background: #f1f5f9; font-weight: 700; color: #475569; }
-    tr.highlight td { background: #fef08a !important; font-weight: 600; }
-    .formula-btn { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; font-family: Consolas, monospace; font-size: 0.92rem; transition: 0.15s; }
-    .formula-btn:hover { border-color: var(--primary); background: #f0fdf4; }
-    .formula-btn.active { border-color: var(--primary); background: #dcfce7; font-weight: 700; }
-    .result-box { background: #0f172a; color: #4ade80; padding: 14px; border-radius: 10px; margin-top: 12px; font-family: Consolas, monospace; }
-    .explain-box { background: #eff6ff; border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 0 8px 8px 0; font-size: 0.9rem; margin-top: 10px; }
+    .row-num { background: #f1f5f9; font-weight: 700; color: #475569; width: 34px; }
+    td.editable-cell { background: #fff; cursor: cell; }
+    td.editable-cell:hover { outline: 2px solid #38bdf8; outline-offset: -2px; }
+    td.range-criteria { background: #fef08a !important; }
+    td.range-sum { background: #bbf7d0 !important; font-weight: 700; }
+    td.invalid-data { background: #fee2e2 !important; color: #b91c1c; font-weight: 700; }
+
+    .cell-input {
+      width: 68px;
+      padding: 3px 5px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .legend-bar {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+    .legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+
+    /* Buttons & Badges */
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+
+    .sample-chip {
+      display: inline-block;
+      padding: 5px 10px;
+      margin: 4px 4px 4px 0;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #166534;
+    }
+    .sample-chip:hover { background: #dcfce7; }
+
+    .output-panel {
+      background: #0f172a;
+      color: #4ade80;
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-family: Consolas, monospace;
+    }
+    .output-panel.err { color: #f87171; }
+
+    .info-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--secondary);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    /* Tab 2: Missions */
+    .mission-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+    }
+    .mission-card.solved { border-color: #16a34a; background: #f0fdf4; }
+    .mission-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .status-pill { padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: #e2e8f0; color: #475569; }
+    .mission-card.solved .status-pill { background: #dcfce7; color: #166534; }
+
+    /* Tab 3: AI Error & Quiz */
+    .ai-case { border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin-bottom: 16px; background: #f8fafc; }
+    .step-option { display: block; padding: 8px 12px; margin: 6px 0; border-radius: 6px; border: 1px solid #e2e8f0; background: #fff; cursor: pointer; }
+    .step-option:hover { background: #f0fdf4; border-color: #86efac; }
+    .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; display: none; }
+    .feedback.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .feedback.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
     .quiz-item { border-bottom: 1px solid #e2e8f0; padding: 12px 0; }
     .quiz-opts label { display: block; margin: 4px 0; cursor: pointer; }
-    .btn-primary { padding: 9px 16px; border: none; border-radius: 8px; background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; margin-top: 10px; }
-    .score-banner { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 12px; border-radius: 8px; margin-top: 12px; font-weight: 700; display: none; }
+    .score-banner { background: #dcfce7; border: 1.5px solid #86efac; color: #166534; padding: 14px; border-radius: 10px; margin-top: 14px; font-weight: 700; display: none; }
   </style>
 </head>
 <body>
+
 <header>
   <div class="badge">HỌC LIỆU SỐ TIN HỌC 9 • CHỦ ĐỀ 4: BẢNG TÍNH ĐIỆN TỬ NÂNG CAO</div>
-  <h1>Phòng Thí Nghiệm Hàm Điều Kiện (COUNTIF • SUMIF • IF)</h1>
+  <h1>Phòng Thí Nghiệm Bảng Tính &amp; Giải Mã Dữ Liệu</h1>
+  <p>Thực hành trực tiếp hàm COUNTIF, SUMIF, IF, Địa chỉ tuyệt đối ($) và Xác thực dữ liệu</p>
 </header>
 
 <div class="container">
-  <div class="grid">
-    <div class="card">
-      <h2>Bảng dữ liệu thực hành: Phong trào Kế hoạch nhỏ</h2>
-      <div class="fx-bar">
-        <span class="fx-tag">fx</span>
-        <span id="fxDisplay">=COUNTIF(C2:C7, "9A2")</span>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th class="col-header"></th>
-            <th>A (Họ và tên)</th>
-            <th>B (Tổ)</th>
-            <th>C (Chi đội)</th>
-            <th>D (Số kg giấy)</th>
-            <th>E (Xếp loại)</th>
-          </tr>
-        </thead>
-        <tbody id="sheetBody"></tbody>
-      </table>
-    </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab1', this)">
+      📊 Khu 1: Bảng tính tương tác sống (Live fx)
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab2', this)">
+      🎯 Khu 2: Thử thách Giải mã dữ liệu (4 Chặng)
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab3', this)">
+      🕵️ Khu 3: Bắt lỗi công thức AI &amp; Luyện tập
+    </button>
+  </div>
 
-    <div class="card">
-      <h2>Chọn công thức để quan sát cách hàm quét dữ liệu</h2>
-      <button class="formula-btn active" onclick="runFormula(0, this)">1. =COUNTIF(C2:C7, "9A2")</button>
-      <button class="formula-btn" onclick="runFormula(1, this)">2. =COUNTIF(D2:D7, "&gt;=10")</button>
-      <button class="formula-btn" onclick="runFormula(2, this)">3. =SUMIF(B2:B7, "Tổ 1", D2:D7)</button>
-      <button class="formula-btn" onclick="runFormula(3, this)">4. =IF(D2&gt;=10, "Tích cực", "Đạt")</button>
+  <!-- TAB 1: LIVE INTERACTIVE SPREADSHEET -->
+  <div id="tab1" class="tab-panel active">
+    <div class="lab-grid">
+      <div class="card">
+        <h2>Bảng tính thực hành: Thi đua "Kế hoạch nhỏ &amp; Sống xanh"</h2>
 
-      <div class="result-box">
-        <div style="font-size: 0.82rem; color: #94a3b8;">KẾT QUẢ TRẢ VỀ TRONG Ô TÍNH:</div>
-        <div id="resultVal" style="font-size: 1.45rem; font-weight: 700; margin-top: 4px;">4</div>
+        <!-- Excel fx bar -->
+        <div class="excel-toolbar">
+          <div class="cell-ref-box" id="activeCellRef">F2</div>
+          <span class="fx-symbol">fx</span>
+          <input type="text" id="fxInput" class="fx-input" value='=SUMIF(B2:B9, "Tổ 1", D2:D9)' placeholder="Nhập công thức (VD: =COUNTIF(C2:C9, &quot;9A2&quot;)) rồi bấm Chạy..." />
+          <button class="btn btn-primary" onclick="evaluateUserFormula()">▶ Chạy hàm</button>
+        </div>
+
+        <div class="sheet-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="row-num"></th>
+                <th>A (Họ và tên)</th>
+                <th>B (Tổ)</th>
+                <th>C (Lớp)</th>
+                <th>D (Giấy vụn - kg)</th>
+                <th>E (Quỹ - nghìn đ)</th>
+                <th>F (Xếp loại IF)</th>
+              </tr>
+            </thead>
+            <tbody id="liveSheetBody"></tbody>
+          </table>
+        </div>
+
+        <div class="legend-bar">
+          <span><i class="legend-dot" style="background:#fef08a; border:1px solid #ca8a04;"></i>Vùng điều kiện (Criteria Range)</span>
+          <span><i class="legend-dot" style="background:#bbf7d0; border:1px solid #16a34a;"></i>Vùng tính tổng (Sum Range)</span>
+          <span><i class="legend-dot" style="background:#fee2e2; border:1px solid #dc2626;"></i>Lỗi xác thực dữ liệu (0 ≤ kg ≤ 50)</span>
+        </div>
+
+        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-outline" onclick="resetSheetData()">🔄 Khôi phục số liệu gốc</button>
+          <button class="btn btn-outline" onclick="injectInvalidDemo()">⚠️ Thử nhập sai xác thực dữ liệu (Data Validation)</button>
+        </div>
       </div>
-      <div class="explain-box" id="explainText"></div>
+
+      <div class="card">
+        <h2>Trình phân tích cú pháp &amp; Kết quả</h2>
+        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 8px;">
+          Em có thể <b>sửa trực tiếp số kg ở cột D</b> hoặc bấm chọn nhanh một công thức mẫu dưới đây để đưa lên thanh <code>fx</code>:
+        </p>
+
+        <div>
+          <span class="sample-chip" onclick="loadSampleFx('=COUNTIF(C2:C9, &quot;9A2&quot;)')">=COUNTIF(C2:C9, "9A2")</span>
+          <span class="sample-chip" onclick="loadSampleFx('=COUNTIF(D2:D9, &quot;&gt;=10&quot;)')">=COUNTIF(D2:D9, "&gt;=10")</span>
+          <span class="sample-chip" onclick="loadSampleFx('=SUMIF(B2:B9, &quot;Tổ 1&quot;, D2:D9)')">=SUMIF(B2:B9, "Tổ 1", D2:D9)</span>
+          <span class="sample-chip" onclick="loadSampleFx('=SUMIF(C2:C9, &quot;9A2&quot;, E2:E9)')">=SUMIF(C2:C9, "9A2", E2:E9)</span>
+          <span class="sample-chip" onclick="loadSampleFx('=IF(D2&gt;=10, &quot;Khen thưởng&quot;, &quot;Đạt&quot;)')">=IF(D2&gt;=10, "Khen thưởng", "Đạt")</span>
+        </div>
+
+        <div class="output-panel" id="fxOutputPanel">
+          <div style="font-size: 0.8rem; color: #94a3b8;">GIÁ TRỊ TRẢ VỀ:</div>
+          <div id="fxResultVal" style="font-size: 1.55rem; font-weight: 700; margin-top: 2px;">34</div>
+        </div>
+
+        <div class="info-box" id="fxExplainBox">
+          <b>Giải thích hoạt động:</b> Hàm <code>SUMIF</code> quét cột Tổ (<code>B2:B9</code>), tìm các dòng có giá trị <b>"Tổ 1"</b> (tô vàng) và cộng dồn các ô tương ứng ở cột Giấy vụn (<code>D2:D9</code>, tô xanh lá).
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="card">
-    <h2>Bài tập củng cố cú pháp hàm Tin học 9</h2>
-    <div class="quiz-item">
-      <p><b>Câu 1:</b> Trong hàm <code>=SUMIF(B2:B7, "Tổ 1", D2:D7)</code>, vùng <code>D2:D7</code> đóng vai trò gì?</p>
-      <div class="quiz-opts">
-        <label><input type="radio" name="q1" value="A"> A. Vùng chứa điều kiện kiểm tra</label>
-        <label><input type="radio" name="q1" value="B"> B. Vùng chứa các giá trị cần tính tổng tương ứng</label>
-        <label><input type="radio" name="q1" value="C"> C. Điều kiện lọc dữ liệu</label>
+  <!-- TAB 2: 4 DATA MISSIONS -->
+  <div id="tab2" class="tab-panel">
+    <div class="card">
+      <h2>Thử thách Giải mã dữ liệu bảng tính (Tiến độ: <span id="missionProgress" style="color: var(--primary);">0/4</span> chặng)</h2>
+      <p style="font-size: 0.93rem; color: var(--muted); margin-bottom: 16px;">
+        Dựa vào bảng dữ liệu ở Khu 1 (các dòng từ <b>2 đến 9</b>), em hãy tự gõ công thức đúng vào từng ô bên dưới để mở khóa nhiệm vụ:
+      </p>
+
+      <div class="mission-card" id="mCard1">
+        <div class="mission-header">
+          <b>Chặng 1: Đếm số học sinh thuộc "Tổ 2" (cột B, từ B2 đến B9)</b>
+          <span class="status-pill" id="mStatus1">Chưa hoàn thành</span>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+          <input type="text" id="mInput1" placeholder='Gõ công thức =COUNTIF(...)' style="flex:1; min-width:240px; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:Consolas,monospace;" />
+          <button class="btn btn-primary" onclick="checkMission(1)">Kiểm tra</button>
+        </div>
+        <div id="mFb1" class="feedback"></div>
+      </div>
+
+      <div class="mission-card" id="mCard2">
+        <div class="mission-header">
+          <b>Chặng 2: Đếm số học sinh đóng quỹ trên 20 nghìn đồng (cột E, từ E2 đến E9)</b>
+          <span class="status-pill" id="mStatus2">Chưa hoàn thành</span>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+          <input type="text" id="mInput2" placeholder='Gõ công thức =COUNTIF(E2:E9, ">20")' style="flex:1; min-width:240px; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:Consolas,monospace;" />
+          <button class="btn btn-primary" onclick="checkMission(2)">Kiểm tra</button>
+        </div>
+        <div id="mFb2" class="feedback"></div>
+      </div>
+
+      <div class="mission-card" id="mCard3">
+        <div class="mission-header">
+          <b>Chặng 3: Tính tổng số tiền quỹ (cột E) của riêng lớp "9A1" (cột C)</b>
+          <span class="status-pill" id="mStatus3">Chưa hoàn thành</span>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+          <input type="text" id="mInput3" placeholder='Gõ công thức =SUMIF(...)' style="flex:1; min-width:240px; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:Consolas,monospace;" />
+          <button class="btn btn-primary" onclick="checkMission(3)">Kiểm tra</button>
+        </div>
+        <div id="mFb3" class="feedback"></div>
+      </div>
+
+      <div class="mission-card" id="mCard4">
+        <div class="mission-header">
+          <b>Chặng 4: Viết công thức tại ô F2 để nếu D2 lớn hơn hoặc bằng 10 thì ghi "Tốt", ngược lại ghi "Khá"</b>
+          <span class="status-pill" id="mStatus4">Chưa hoàn thành</span>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+          <input type="text" id="mInput4" placeholder='Gõ công thức =IF(...)' style="flex:1; min-width:240px; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:Consolas,monospace;" />
+          <button class="btn btn-primary" onclick="checkMission(4)">Kiểm tra</button>
+        </div>
+        <div id="mFb4" class="feedback"></div>
       </div>
     </div>
-    <div class="quiz-item">
-      <p><b>Câu 2:</b> Khi viết điều kiện so sánh lớn hơn hoặc bằng 10 trong hàm <code>COUNTIF</code>, cách viết nào đúng cú pháp Excel/Google Sheets?</p>
-      <div class="quiz-opts">
-        <label><input type="radio" name="q2" value="A"> A. <code>=COUNTIF(D2:D7, &gt;=10)</code></label>
-        <label><input type="radio" name="q2" value="B"> B. <code>=COUNTIF(D2:D7, "&gt;=10")</code></label>
-        <label><input type="radio" name="q2" value="C"> C. <code>=COUNTIF("&gt;=10", D2:D7)</code></label>
+  </div>
+
+  <!-- TAB 3: AI ERROR & QUIZ -->
+  <div id="tab3" class="tab-panel">
+    <div class="card" style="margin-bottom: 20px;">
+      <h2>Phần 1: Thử thách "Bắt lỗi công thức AI" (Chống lỗi cú pháp &amp; tham chiếu)</h2>
+      <p style="font-size: 0.93rem; color: var(--muted); margin-bottom: 14px;">
+        Một học sinh nhờ AI viết công thức Excel nhưng bảng tính báo lỗi hoặc ra kết quả sai khi sao chép. Em hãy <b>chỉ ra nguyên nhân sai</b>:
+      </p>
+
+      <div class="ai-case">
+        <h3>Tình huống 1: Công thức <code>=COUNTIF(D2:D9, &gt;=10)</code> bị phần mềm báo lỗi không hợp lệ</h3>
+        <label class="step-option"><input type="radio" name="ai1" value="A"> A. Sai tên hàm, phải viết là <code>COUNT</code> mới đúng.</label>
+        <label class="step-option"><input type="radio" name="ai1" value="B"> B. Thiếu cặp dấu nháy kép bao quanh điều kiện so sánh, phải viết là <code>"&gt;=10"</code>.</label>
+        <label class="step-option"><input type="radio" name="ai1" value="C"> C. Vùng <code>D2:D9</code> không thể dùng cho hàm đếm.</label>
+        <button class="btn btn-primary" style="margin-top:8px;" onclick="checkAICase(1, 'B', 'Chính xác! Trong hàm COUNTIF và SUMIF, mọi biểu thức so sánh có dấu >, <, >=, <= bắt buộc phải đặt trong cặp dấu nháy kép (ví dụ \">=10\").')">Kiểm tra bắt lỗi</button>
+        <div id="aiFeedback1" class="feedback"></div>
+      </div>
+
+      <div class="ai-case">
+        <h3>Tình huống 2: Viết công thức <code>=SUMIF(B2:B9, "Tổ 1", D2:D9)</code> tại ô H2 rồi kéo sao chép xuống H3, H4 thì kết quả bị sai lệch</h3>
+        <label class="step-option"><input type="radio" name="ai2" value="A"> A. Khi sao chép xuống dưới, địa chỉ tương đối tự động tăng thành <code>B3:B10</code> và <code>D3:D10</code> làm lệch vùng dữ liệu; cần dùng địa chỉ tuyệt đối <code>$B$2:$B$9</code> và <code>$D$2:$D$9</code>.</label>
+        <label class="step-option"><input type="radio" name="ai2" value="B"> B. Hàm <code>SUMIF</code> chỉ dùng được cho một ô duy nhất, không sao chép được.</label>
+        <label class="step-option"><input type="radio" name="ai2" value="C"> C. Phải đổi thứ tự vùng tính tổng lên trước vùng điều kiện.</label>
+        <button class="btn btn-primary" style="margin-top:8px;" onclick="checkAICase(2, 'A', 'Chính xác! Đây là lỗi kinh điển trong Tin học 9: quên cố định vùng bằng dấu $ (địa chỉ tuyệt đối) trước khi sao chép công thức.')">Kiểm tra bắt lỗi</button>
+        <div id="aiFeedback2" class="feedback"></div>
       </div>
     </div>
-    <button class="btn-primary" onclick="checkQuiz()">Nộp bài &amp; Xem điểm</button>
-    <div id="scoreBox" class="score-banner"></div>
+
+    <div class="card">
+      <h2>Phần 2: Luyện tập tổng hợp Chủ đề 4 – Tin học 9 (Tự chấm điểm)</h2>
+
+      <div class="quiz-item">
+        <p style="font-weight:600; margin-bottom:6px;">Câu 1 (Trắc nghiệm): Công cụ <i>Data Validation</i> (Xác thực dữ liệu) trong phần mềm bảng tính dùng để làm gì?</p>
+        <div class="quiz-opts">
+          <label><input type="radio" name="q1" value="A"> A. Tự động vẽ biểu đồ cột</label>
+          <label><input type="radio" name="q1" value="B"> B. Giới hạn loại dữ liệu hoặc giá trị hợp lệ được phép nhập vào ô tính, tránh sai sót</label>
+          <label><input type="radio" name="q1" value="C"> C. Khóa mật khẩu toàn bộ tệp bảng tính</label>
+          <label><input type="radio" name="q1" value="D"> D. Tính trung bình cộng có điều kiện</label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p style="font-weight:600; margin-bottom:6px;">Câu 2 (Trắc nghiệm): Cú pháp đúng của hàm <code>IF</code> trong bảng tính điện tử là:</p>
+        <div class="quiz-opts">
+          <label><input type="radio" name="q2" value="A"> A. <code>=IF(điều_kiện, giá_trị_nếu_sai, giá_trị_nếu_đúng)</code></label>
+          <label><input type="radio" name="q2" value="B"> B. <code>=IF(điều_kiện, giá_trị_nếu_đúng, giá_trị_nếu_sai)</code></label>
+          <label><input type="radio" name="q2" value="C"> C. <code>=IF(vùng_điều_kiện, điều_kiện, vùng_tính_tổng)</code></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p style="font-weight:600; margin-bottom:6px;">Câu 3 (Đúng / Sai): Trong hàm <code>=SUMIF(range, criteria, [sum_range])</code>, nếu bỏ qua tham số <code>[sum_range]</code> thì phần mềm sẽ tính tổng chính các ô thỏa mãn điều kiện trong vùng <code>range</code>.</p>
+        <div class="quiz-opts">
+          <label><input type="radio" name="q3" value="D"> Đúng</label>
+          <label><input type="radio" name="q3" value="S"> Sai</label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p style="font-weight:600; margin-bottom:6px;">Câu 4 (Trả lời ngắn): Giả sử ô <code>D2</code> có giá trị là <code>8</code>. Công thức <code>=IF(D2&gt;=10, 50, 20)</code> trả về kết quả là bao nhiêu?</p>
+        <input type="number" id="q4Input" placeholder="Nhập số..." style="padding:8px 10px; border:1.5px solid #94a3b8; border-radius:8px; width:140px;" />
+      </div>
+
+      <button class="btn btn-primary" style="margin-top: 14px;" onclick="gradeQuiz()">Nộp bài &amp; Xem điểm</button>
+      <div id="quizScoreBanner" class="score-banner"></div>
+    </div>
   </div>
 </div>
 
 <script>
-  const rows = [
-    { name: 'Nguyễn Minh Anh', group: 'Tổ 1', cls: '9A2', kg: 12 },
-    { name: 'Trần Hoàng Nam', group: 'Tổ 2', cls: '9A2', kg: 8 },
-    { name: 'Lê Thu Hà', group: 'Tổ 1', cls: '9A1', kg: 15 },
-    { name: 'Phạm Gia Bảo', group: 'Tổ 3', cls: '9A2', kg: 10 },
-    { name: 'Vũ Khánh Linh', group: 'Tổ 1', cls: '9A2', kg: 7 },
-    { name: 'Đỗ Tuấn Kiệt', group: 'Tổ 2', cls: '9A1', kg: 11 }
+  /* ================= TAB SWITCHING ================= */
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  /* ================= TAB 1: LIVE SPREADSHEET ENGINE ================= */
+  const defaultData = [
+    { name: 'Nguyễn Minh Anh', group: 'Tổ 1', cls: '9A2', kg: 12, fund: 30 },
+    { name: 'Trần Hoàng Nam', group: 'Tổ 2', cls: '9A2', kg: 8, fund: 20 },
+    { name: 'Lê Thu Hà', group: 'Tổ 1', cls: '9A1', kg: 15, fund: 35 },
+    { name: 'Phạm Gia Bảo', group: 'Tổ 3', cls: '9A2', kg: 10, fund: 25 },
+    { name: 'Vũ Khánh Linh', group: 'Tổ 1', cls: '9A2', kg: 7, fund: 15 },
+    { name: 'Đỗ Tuấn Kiệt', group: 'Tổ 2', cls: '9A1', kg: 11, fund: 25 },
+    { name: 'Hoàng Mai Chi', group: 'Tổ 3', cls: '9A2', kg: 14, fund: 30 },
+    { name: 'Bùi Đức Duy', group: 'Tổ 2', cls: '9A2', kg: 9, fund: 20 }
   ];
 
-  const formulas = [
-    {
-      fx: '=COUNTIF(C2:C7, "9A2")',
-      match: r => r.cls === '9A2',
-      calc: () => rows.filter(r => r.cls === '9A2').length,
-      desc: 'Hàm <b>COUNTIF</b> quét cột Chi đội (C2:C7) và đếm có bao nhiêu ô mang giá trị <b>"9A2"</b>. Các dòng tô vàng là các dòng được đếm.'
-    },
-    {
-      fx: '=COUNTIF(D2:D7, ">=10")',
-      match: r => r.kg >= 10,
-      calc: () => rows.filter(r => r.kg >= 10).length,
-      desc: 'Hàm <b>COUNTIF</b> đếm số học sinh nộp từ <b>10 kg</b> giấy trở lên. Lưu ý điều kiện <code>"&gt;=10"</code> bắt buộc đặt trong cặp dấu nháy kép.'
-    },
-    {
-      fx: '=SUMIF(B2:B7, "Tổ 1", D2:D7)',
-      match: r => r.group === 'Tổ 1',
-      calc: () => rows.filter(r => r.group === 'Tổ 1').reduce((s, r) => s + r.kg, 0) + ' kg',
-      desc: 'Hàm <b>SUMIF</b> kiểm tra cột Tổ (B2:B7); hễ dòng nào là <b>"Tổ 1"</b> thì cộng dồn số kg tương ứng ở cột D (12 + 15 + 7 = 34).'
-    },
-    {
-      fx: '=IF(D2>=10, "Tích cực", "Đạt")',
-      match: (r, idx) => idx === 0,
-      calc: () => 'Tích cực',
-      desc: 'Hàm <b>IF</b> kiểm tra điều kiện tại dòng 2: vì 12 &gt;= 10 là Đúng nên trả về giá trị thứ nhất là <b>"Tích cực"</b> (cột E hiển thị kết quả cho từng dòng).'
-    }
-  ];
+  let sheetData = JSON.parse(JSON.stringify(defaultData));
+  let highlightCritCol = 'B';
+  let highlightSumCol = 'D';
+  let highlightPredicate = (r) => r.group === 'Tổ 1';
 
-  function runFormula(index, btn) {
-    document.querySelectorAll('.formula-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-
-    const item = formulas[index];
-    document.getElementById('fxDisplay').textContent = item.fx;
-    document.getElementById('resultVal').textContent = item.calc();
-    document.getElementById('explainText').innerHTML = item.desc;
-
-    const tbody = document.getElementById('sheetBody');
+  function renderSheet() {
+    const tbody = document.getElementById('liveSheetBody');
     tbody.innerHTML = '';
-    rows.forEach((r, idx) => {
+
+    sheetData.forEach((row, idx) => {
+      const rNum = idx + 2;
+      const isInvalidKg = isNaN(row.kg) || row.kg < 0 || row.kg > 50;
+      const matched = highlightPredicate ? highlightPredicate(row, idx) : false;
+      const rankText = isInvalidKg ? '#LỖI_DỮ_LIỆU!' : (row.kg >= 10 ? 'Khen thưởng' : 'Đạt');
+
       const tr = document.createElement('tr');
-      if (item.match(r, idx)) tr.classList.add('highlight');
-      const rank = r.kg >= 10 ? 'Tích cực' : 'Đạt';
-      tr.innerHTML = `<td class="col-header">${idx + 2}</td><td>${r.name}</td><td>${r.group}</td><td>${r.cls}</td><td>${r.kg}</td><td>${rank}</td>`;
+      tr.innerHTML = `
+        <td class="row-num">${rNum}</td>
+        <td style="text-align:left; font-weight:500;">${row.name}</td>
+        <td class="${matched && highlightCritCol === 'B' ? 'range-criteria' : ''}">${row.group}</td>
+        <td class="${matched && highlightCritCol === 'C' ? 'range-criteria' : ''}">${row.cls}</td>
+        <td class="editable-cell ${isInvalidKg ? 'invalid-data' : ''} ${matched && highlightCritCol === 'D' ? 'range-criteria' : ''} ${matched && highlightSumCol === 'D' ? 'range-sum' : ''}">
+          <input type="number" class="cell-input" value="${row.kg}" onchange="updateCell(${idx}, 'kg', this.value)" title="Bấm để sửa số kg (hợp lệ: 0 đến 50)" />
+        </td>
+        <td class="editable-cell ${matched && highlightCritCol === 'E' ? 'range-criteria' : ''} ${matched && highlightSumCol === 'E' ? 'range-sum' : ''}">
+          <input type="number" class="cell-input" value="${row.fund}" onchange="updateCell(${idx}, 'fund', this.value)" />
+        </td>
+        <td style="font-weight:600; color:${isInvalidKg ? '#dc2626' : (row.kg >= 10 ? '#15803d' : '#475569')};">${rankText}</td>
+      `;
       tbody.appendChild(tr);
     });
   }
 
-  function checkQuiz() {
+  function updateCell(rowIdx, field, rawVal) {
+    const num = parseFloat(rawVal);
+    sheetData[rowIdx][field] = isNaN(num) ? -1 : num;
+    evaluateUserFormula();
+  }
+
+  function resetSheetData() {
+    sheetData = JSON.parse(JSON.stringify(defaultData));
+    evaluateUserFormula();
+  }
+
+  function injectInvalidDemo() {
+    sheetData[1].kg = -5; // Violates Data Validation (0 <= kg <= 50)
+    renderSheet();
+    const outPanel = document.getElementById('fxOutputPanel');
+    outPanel.classList.add('err');
+    document.getElementById('fxResultVal').textContent = 'CẢNH BÁO XÁC THỰC DỮ LIỆU!';
+    document.getElementById('fxExplainBox').innerHTML = '⚠️ <b>Data Validation phát hiện lỗi tại ô D3:</b> Giá trị <code>-5</code> nằm ngoài quy tắc cho phép (<code>0 ≤ Số kg ≤ 50</code>). Hãy sửa lại ô D3 hoặc bấm "Khôi phục số liệu gốc".';
+  }
+
+  function loadSampleFx(formulaStr) {
+    document.getElementById('fxInput').value = formulaStr;
+    evaluateUserFormula();
+  }
+
+  function parseCondition(condStr, val) {
+    const clean = condStr.trim().replace(/^["']|["']$/g, '');
+    const opMatch = clean.match(/^(>=|<=|<>|>|<|=)(.+)$/);
+    if (opMatch) {
+      const op = opMatch[1];
+      const target = parseFloat(opMatch[2]);
+      const numVal = parseFloat(val);
+      if (isNaN(target) || isNaN(numVal)) return false;
+      if (op === '>=') return numVal >= target;
+      if (op === '<=') return numVal <= target;
+      if (op === '>') return numVal > target;
+      if (op === '<') return numVal < target;
+      if (op === '<>') return numVal !== target;
+      if (op === '=') return numVal === target;
+    }
+    return String(val).toLowerCase() === clean.toLowerCase();
+  }
+
+  function getColKey(rangeStr) {
+    const m = rangeStr.trim().toUpperCase().match(/^\$?([B-E])\$?2:\$?\1\$?9$/);
+    if (!m) return null;
+    const map = { B: 'group', C: 'cls', D: 'kg', E: 'fund' };
+    return { colLetter: m[1], prop: map[m[1]] };
+  }
+
+  function evaluateUserFormula() {
+    const raw = document.getElementById('fxInput').value.trim();
+    const outPanel = document.getElementById('fxOutputPanel');
+    const resVal = document.getElementById('fxResultVal');
+    const expBox = document.getElementById('fxExplainBox');
+
+    outPanel.classList.remove('err');
+    highlightCritCol = null;
+    highlightSumCol = null;
+    highlightPredicate = null;
+
+    if (!raw.startsWith('=')) {
+      outPanel.classList.add('err');
+      resVal.textContent = '#LỖI_CÚ_PHÁP';
+      expBox.innerHTML = '❌ Mọi công thức trong bảng tính phải bắt đầu bằng dấu bằng (<code>=</code>).';
+      renderSheet();
+      return;
+    }
+
+    // Match COUNTIF(range, criteria)
+    const countIfMatch = raw.match(/^=COUNTIF\s*\(\s*([^,]+)\s*,\s*([^)]+)\s*\)$/i);
+    if (countIfMatch) {
+      const colInfo = getColKey(countIfMatch[1]);
+      const critRaw = countIfMatch[2].trim();
+      if (!colInfo) {
+        outPanel.classList.add('err');
+        resVal.textContent = '#SAI_VÙNG_DỮ_LIỆU';
+        expBox.innerHTML = '❌ Vùng dữ liệu hợp lệ trên bảng này là từ dòng <b>2 đến 9</b> (ví dụ: <code>B2:B9</code>, <code>C2:C9</code>, <code>D2:D9</code>, <code>E2:E9</code>).';
+        renderSheet();
+        return;
+      }
+      if (!/^["'].*["']$/.test(critRaw) && isNaN(parseFloat(critRaw))) {
+        outPanel.classList.add('err');
+        resVal.textContent = '#NAME? (Thiếu dấu nháy kép)';
+        expBox.innerHTML = '❌ Điều kiện dạng chữ hoặc phép so sánh (như <code>"9A2"</code> hoặc <code>"&gt;=10"</code>) phải đặt trong cặp dấu nháy kép.';
+        renderSheet();
+        return;
+      }
+
+      highlightCritCol = colInfo.colLetter;
+      highlightPredicate = (r) => parseCondition(critRaw, r[colInfo.prop]);
+      const count = sheetData.filter(highlightPredicate).length;
+
+      resVal.textContent = count;
+      expBox.innerHTML = `✅ <b>COUNTIF thành công:</b> Đã quét cột <code>${colInfo.colLetter}2:${colInfo.colLetter}9</code> với điều kiện <code>${critRaw}</code> và đếm được <b>${count}</b> ô thỏa mãn (tô màu vàng).`;
+      renderSheet();
+      return;
+    }
+
+    // Match SUMIF(range, criteria, sum_range)
+    const sumIfMatch = raw.match(/^=SUMIF\s*\(\s*([^,]+)\s*,\s*([^,]+)\s*,\s*([^)]+)\s*\)$/i);
+    if (sumIfMatch) {
+      const critCol = getColKey(sumIfMatch[1]);
+      const critRaw = sumIfMatch[2].trim();
+      const sumCol = getColKey(sumIfMatch[3]);
+      if (!critCol || !sumCol || (sumCol.prop !== 'kg' && sumCol.prop !== 'fund')) {
+        outPanel.classList.add('err');
+        resVal.textContent = '#SAI_THAM_CHIẾU';
+        expBox.innerHTML = '❌ Kiểm tra lại vùng điều kiện (<code>B2:B9</code> hoặc <code>C2:C9</code>) và vùng tính tổng số học (<code>D2:D9</code> hoặc <code>E2:E9</code>).';
+        renderSheet();
+        return;
+      }
+      highlightCritCol = critCol.colLetter;
+      highlightSumCol = sumCol.colLetter;
+      highlightPredicate = (r) => parseCondition(critRaw, r[critCol.prop]);
+      const total = sheetData.filter(highlightPredicate).reduce((acc, r) => acc + (Number(r[sumCol.prop]) || 0), 0);
+
+      resVal.textContent = total;
+      expBox.innerHTML = `✅ <b>SUMIF thành công:</b> Lọc các dòng thỏa mãn <code>${critRaw}</code> ở cột <code>${critCol.colLetter}</code> (vàng) và cộng tổng giá trị tương ứng ở cột <code>${sumCol.colLetter}</code> (xanh lá) = <b>${total}</b>.`;
+      renderSheet();
+      return;
+    }
+
+    // Match IF(D2>=10, "Khen thưởng", "Đạt")
+    const ifMatch = raw.match(/^=IF\s*\(\s*D2\s*(>=|>|<=|<|=)\s*(\d+)\s*,\s*["']([^"']+)["']\s*,\s*["']([^"']+)["']\s*\)$/i);
+    if (ifMatch) {
+      const op = ifMatch[1];
+      const num = parseFloat(ifMatch[2]);
+      const tVal = ifMatch[3];
+      const fVal = ifMatch[4];
+      const d2 = sheetData[0].kg;
+      let cond = false;
+      if (op === '>=') cond = d2 >= num;
+      if (op === '>') cond = d2 > num;
+      if (op === '<=') cond = d2 <= num;
+      if (op === '<') cond = d2 < num;
+      if (op === '=') cond = d2 === num;
+
+      resVal.textContent = cond ? tVal : fVal;
+      expBox.innerHTML = `✅ <b>IF thành công tại dòng 2:</b> Vì <code>D2 = ${d2}</code> nên điều kiện <code>D2 ${op} ${num}</code> là <b>${cond ? 'ĐÚNG' : 'SAI'}</b> → Trả về <b>"${cond ? tVal : fVal}"</b>.`;
+      renderSheet();
+      return;
+    }
+
+    outPanel.classList.add('err');
+    resVal.textContent = '#KHÔNG_NHẬN_DIỆN_HÀM';
+    expBox.innerHTML = '⚠️ Hệ thống hỗ trợ thực hành 3 hàm trọng tâm Tin học 9: <code>=COUNTIF(vùng, điều_kiện)</code>, <code>=SUMIF(vùng_đk, điều_kiện, vùng_tổng)</code> và <code>=IF(D2&gt;=10, "Đúng", "Sai")</code>.';
+    renderSheet();
+  }
+
+  // Enter key on fxInput
+  document.getElementById('fxInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') evaluateUserFormula();
+  });
+
+  /* ================= TAB 2: 4 MISSIONS ================= */
+  const solvedMissions = new Set();
+
+  function checkMission(num) {
+    const val = document.getElementById('mInput' + num).value.trim().replace(/\s+/g, '').toLowerCase();
+    const fb = document.getElementById('mFb' + num);
+    let ok = false;
+
+    if (num === 1) {
+      ok = (val === '=countif(b2:b9,"tổ2")' || val === '=countif($b$2:$b$9,"tổ2")');
+    } else if (num === 2) {
+      ok = (val === '=countif(e2:e9,">20")' || val === '=countif($e$2:$e$9,">20")');
+    } else if (num === 3) {
+      ok = (val === '=sumif(c2:c9,"9a1",e2:e9)' || val === '=sumif($c$2:$c$9,"9a1",$e$2:$e$9)');
+    } else if (num === 4) {
+      ok = (val === '=if(d2>=10,"tốt","khá")');
+    }
+
+    if (ok) {
+      solvedMissions.add(num);
+      document.getElementById('mCard' + num).classList.add('solved');
+      document.getElementById('mStatus' + num).textContent = 'Đã mở khóa ✓';
+      document.getElementById('missionProgress').textContent = solvedMissions.size + '/4';
+      fb.className = 'feedback ok';
+      fb.textContent = '🎉 Chính xác! Công thức viết đúng chuẩn cú pháp và tham chiếu vùng.';
+    } else {
+      fb.className = 'feedback err';
+      const hints = {
+        1: 'Gợi ý: Dùng hàm =COUNTIF(B2:B9, "Tổ 2") — nhớ đặt "Tổ 2" trong ngoặc kép.',
+        2: 'Gợi ý: Dùng hàm =COUNTIF(E2:E9, ">20") — nhớ đặt ">20" trong ngoặc kép.',
+        3: 'Gợi ý: Dùng hàm =SUMIF(C2:C9, "9A1", E2:E9) — vùng điều kiện trước, vùng tính tổng sau.',
+        4: 'Gợi ý: Dùng hàm =IF(D2>=10, "Tốt", "Khá").'
+      };
+      fb.textContent = '❌ Chưa đúng cú pháp. ' + hints[num];
+    }
+  }
+
+  /* ================= TAB 3: AI ERROR & QUIZ ================= */
+  function checkAICase(caseNum, correctVal, explanation) {
+    const selected = document.querySelector(`input[name="ai${caseNum}"]:checked`);
+    const fb = document.getElementById(`aiFeedback${caseNum}`);
+    if (!selected) {
+      fb.className = 'feedback err';
+      fb.textContent = '⚠️ Em hãy chọn một phương án phân tích lỗi!';
+      return;
+    }
+    if (selected.value === correctVal) {
+      fb.className = 'feedback ok';
+      fb.textContent = '✅ ' + explanation;
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = '❌ Chưa phải nguyên nhân chính xác. Em hãy kiểm tra lại quy tắc dấu nháy kép hoặc địa chỉ tuyệt đối $ nhé!';
+    }
+  }
+
+  function gradeQuiz() {
     let score = 0;
     const q1 = document.querySelector('input[name="q1"]:checked');
     const q2 = document.querySelector('input[name="q2"]:checked');
-    if (q1 && q1.value === 'B') score += 5;
-    if (q2 && q2.value === 'B') score += 5;
-    const box = document.getElementById('scoreBox');
-    box.style.display = 'block';
-    box.textContent = `Kết quả: ${score}/10 điểm (Đáp án chuẩn: Câu 1: B, Câu 2: B).`;
+    const q3 = document.querySelector('input[name="q3"]:checked');
+    const q4 = parseInt(document.getElementById('q4Input').value, 10);
+
+    if (q1 && q1.value === 'B') score += 2.5;
+    if (q2 && q2.value === 'B') score += 2.5;
+    if (q3 && q3.value === 'D') score += 2.5;
+    if (q4 === 20) score += 2.5;
+
+    const banner = document.getElementById('quizScoreBanner');
+    banner.style.display = 'block';
+    banner.innerHTML = `📊 Kết quả luyện tập Chủ đề 4 (Tin học 9): <span style="font-size:1.2rem; color:#15803d;">${score}/10 điểm</span><br>
+    <span style="font-weight:400; font-size:0.9rem; color:#334155;">Đáp án chuẩn: Câu 1: B | Câu 2: B | Câu 3: Đúng | Câu 4: 20 (vì 8 ≥ 10 sai nên lấy giá trị thứ 2).</span>`;
   }
 
-  window.addEventListener('load', () => runFormula(0, document.querySelector('.formula-btn')));
+  window.addEventListener('load', evaluateUserFormula);
 </script>
 </body>
 </html>
